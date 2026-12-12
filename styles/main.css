@@ -239,6 +239,337 @@ pre {
 }
 
 /* ==========================================================================
+   Minimalist Motion Graphics Preloader
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background-color: #030306;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.preloader[hidden] {
+  display: none !important;
+}
+
+.preloader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.preloader.is-leaving .preloader-stage {
+  opacity: 0;
+  transform: scale(0.965);
+}
+
+.preloader-mark {
+  position: relative;
+  width: clamp(78px, 11.2vw, 114px);
+  height: clamp(78px, 11.2vw, 114px);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  -webkit-mask-image: linear-gradient(
+    135deg,
+    #000000 0%,
+    #000000 42%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 62%
+  );
+  mask-image: linear-gradient(
+    135deg,
+    #000000 0%,
+    #000000 42%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 62%
+  );
+  -webkit-mask-size: 290% 290%;
+  mask-size: 290% 290%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: preloader-mark-reveal 980ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+@keyframes preloader-mark-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+    -webkit-mask-position: 100% 100%;
+    mask-position: 100% 100%;
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+  }
+}
+
+.preloader-breath {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: preloader-breath 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes preloader-breath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.036);
+  }
+}
+
+.preloader-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  animation: preloader-stroke-pulse 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes preloader-stroke-pulse {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.preloader-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: url('../madad-symbol-white-hollow.svg');
+  mask-image: url('../madad-symbol-white-hollow.svg');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  filter: drop-shadow(0 0 4px rgba(251, 207, 232, 0.18));
+}
+
+.preloader-sweep-rotor {
+  position: absolute;
+  inset: -36%;
+  border-radius: 50%;
+  will-change: transform;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(251, 207, 232, 0.14) 22deg,
+    rgba(255, 182, 217, 0.62) 48deg,
+    #ffffff 66deg,
+    rgba(255, 255, 255, 0.94) 76deg,
+    rgba(251, 207, 232, 0.42) 96deg,
+    transparent 126deg,
+    transparent 180deg,
+    rgba(251, 207, 232, 0.12) 202deg,
+    rgba(255, 182, 217, 0.5) 228deg,
+    #ffffff 246deg,
+    rgba(251, 207, 232, 0.3) 270deg,
+    transparent 300deg,
+    transparent 360deg
+  );
+  animation: preloader-sweep-orbit 2.8s linear infinite;
+}
+
+@keyframes preloader-sweep-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.preloader.is-logo-error .preloader-mark {
+  display: none;
+}
+
+.preloader-wordmark {
+  position: relative;
+  margin-top: clamp(0.75rem, 1.7vh, 1.15rem);
+  width: clamp(148px, 21vw, 224px);
+  aspect-ratio: 1000 / 240;
+  flex-shrink: 0;
+  animation: preloader-wordmark-reveal 920ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
+@keyframes preloader-wordmark-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    clip-path: inset(0 46% 0 46%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0% 0 0%);
+  }
+}
+
+.preloader-wordmark-breath {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: preloader-wordmark-breath 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes preloader-wordmark-breath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+.preloader-wordmark-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  animation: preloader-wordmark-pulse 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes preloader-wordmark-pulse {
+  0%,
+  100% {
+    opacity: 0.64;
+  }
+
+  50% {
+    opacity: 0.86;
+  }
+}
+
+.preloader-wordmark-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: url('../madad-wordmark-white.svg');
+  mask-image: url('../madad-wordmark-white.svg');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.preloader-wordmark-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100%;
+  width: 300%;
+  will-change: transform;
+  background: linear-gradient(
+    108deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(251, 207, 232, 0.48) 46.5%,
+    #ffffff 50%,
+    rgba(251, 207, 232, 0.48) 53.5%,
+    transparent 58%,
+    transparent 100%
+  );
+  animation: preloader-wordmark-sweep 3.6s cubic-bezier(0.35, 0, 0.25, 1) 700ms infinite;
+}
+
+@keyframes preloader-wordmark-sweep {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  66%,
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.preloader.is-wordmark-error .preloader-wordmark {
+  display: none;
+}
+
+.preloader-status {
+  margin: clamp(0.95rem, 2vh, 1.35rem) 0 0;
+  min-height: 1.5em;
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 1.05vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 240, 247, 0.58);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: preloader-status-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
+}
+
+.preloader-status.is-swapping {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+@keyframes preloader-status-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
    Navigation (Aligned to 94% Global Container Width)
    ========================================================================== */
 .site-nav {
@@ -2826,5 +3157,65 @@ pre {
   .about-spec-item {
     opacity: 1;
     transform: none;
+  }
+
+  .preloader {
+    transition: opacity 180ms ease, visibility 180ms ease !important;
+  }
+
+  .preloader-stage {
+    transition: opacity 160ms ease !important;
+    transform: none !important;
+  }
+
+  .preloader.is-leaving .preloader-stage {
+    transform: none !important;
+  }
+
+  .preloader-mark,
+  .preloader-breath,
+  .preloader-logo,
+  .preloader-sweep-rotor,
+  .preloader-wordmark,
+  .preloader-wordmark-breath,
+  .preloader-wordmark-img,
+  .preloader-wordmark-sheen,
+  .preloader-status {
+    animation: none !important;
+  }
+
+  .preloader-mark {
+    opacity: 1;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .preloader-logo {
+    opacity: 0.94;
+  }
+
+  .preloader-sweep {
+    display: none;
+  }
+
+  .preloader-wordmark {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .preloader-wordmark-img {
+    opacity: 0.94;
+  }
+
+  .preloader-wordmark-sweep {
+    display: none;
+  }
+
+  .preloader-status {
+    opacity: 0.72;
+    transform: none;
+    transition: opacity 120ms ease !important;
   }
 }

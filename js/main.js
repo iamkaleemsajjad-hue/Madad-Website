@@ -332,6 +332,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    function applyIntroPose(p) {
+      // Ultra-smooth weightless deceleration into resting position
+      const ease = 1 - Math.pow(1 - p, 2.75);
+      const heroRect = heroSection.getBoundingClientRect();
+
+      const startX = -Math.min(heroRect.width * 0.27, 390);
+      const startY = -Math.min(heroRect.height * 0.06, 52);
+      const startZ = -210;
+      const arcY = Math.sin(p * Math.PI) * -28;
+      const arcZ = Math.sin(p * Math.PI) * -35;
+
+      dx = startX * (1 - ease);
+      dy = startY * (1 - ease) + arcY;
+      dz = startZ * (1 - ease) + arcZ;
+      yaw = -26 * (1 - ease) + Math.sin(p * Math.PI) * 8;
+      pitch = 16 * (1 - ease) + Math.sin(p * Math.PI) * 5;
+      roll = -18 * (1 - ease) + Math.sin(p * Math.PI) * 4;
+
+      renderAstronautAndMask();
+    }
+
     function ensureLoop() {
       if (rafId !== null) return;
       lastTs = 0;
@@ -347,24 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (introStartTime === null) introStartTime = ts;
         const elapsed = ts - introStartTime;
         const p = Math.min(1, elapsed / introDuration);
-        // Ultra-smooth weightless deceleration into resting position
-        const ease = 1 - Math.pow(1 - p, 2.75);
-        const heroRect = heroSection.getBoundingClientRect();
-
-        const startX = -Math.min(heroRect.width * 0.27, 390);
-        const startY = -Math.min(heroRect.height * 0.06, 52);
-        const startZ = -210;
-        const arcY = Math.sin(p * Math.PI) * -28;
-        const arcZ = Math.sin(p * Math.PI) * -35;
-
-        dx = startX * (1 - ease);
-        dy = startY * (1 - ease) + arcY;
-        dz = startZ * (1 - ease) + arcZ;
-        yaw = -26 * (1 - ease) + Math.sin(p * Math.PI) * 8;
-        pitch = 16 * (1 - ease) + Math.sin(p * Math.PI) * 5;
-        roll = -18 * (1 - ease) + Math.sin(p * Math.PI) * 4;
-
-        renderAstronautAndMask();
+        applyIntroPose(p);
 
         if (p >= 1) {
           introActive = false;
@@ -482,8 +486,21 @@ document.addEventListener('DOMContentLoaded', () => {
       rafId = requestAnimationFrame(tick);
     }
 
-    if (!reducedMotion) {
+    let introStarted = false;
+    function startHeroIntro() {
+      if (introStarted || reducedMotion) return;
+      introStarted = true;
+      introStartTime = null;
       ensureLoop();
+    }
+
+    if (!reducedMotion) {
+      if (document.documentElement.classList.contains('is-preloading') && !window.__madadRevealed) {
+        applyIntroPose(0);
+        window.addEventListener('madad:reveal', startHeroIntro, { once: true });
+      } else {
+        startHeroIntro();
+      }
 
       heroSection.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -609,4 +626,6 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener('resize', renderAstronautAndMask, { passive: true });
     }
   }
+
+  window.__madadMarkAppReady?.();
 });
