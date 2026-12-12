@@ -1,6 +1,6 @@
 # MADAD - One Sky
 
-MADAD's "One Sky" website is an interactive, responsive showcase for a private, offline-first study workspace. It turns the idea of a degree into a navigable night sky, with a guided study workflow and a 3D course universe.
+MADAD's "One Sky" website is an interactive, responsive showcase for a private, offline-first study workspace. Live at [https://madad-edu.vercel.app/](https://madad-edu.vercel.app/). It turns the idea of a degree into a navigable night sky, with a guided study workflow and a 3D course universe.
 
 > This repository contains the website showcase. The offline study application described on the page is a separate product; the site itself does not import or process your study files.
 

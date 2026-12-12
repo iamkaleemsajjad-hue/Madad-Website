@@ -237,6 +237,35 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', closeGuideModal);
   });
 
+  // One-click copy for source clone/run commands
+  const copyButtons = document.querySelectorAll('[data-copy-target]');
+  copyButtons.forEach((btn) => {
+    const labelSpan = btn.querySelector('span');
+    let resetTimer = null;
+    btn.addEventListener('click', async () => {
+      const targetEl = document.getElementById(btn.dataset.copyTarget || '');
+      const text = targetEl?.textContent?.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.classList.add('is-copied');
+        if (labelSpan) labelSpan.textContent = 'Copied';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (labelSpan) labelSpan.textContent = 'Copy';
+        }, 1800);
+      } catch {
+        // Fallback selection when Clipboard API is unavailable
+        const range = document.createRange();
+        range.selectNodeContents(targetEl);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    });
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (guideModal && !guideModal.hidden) {

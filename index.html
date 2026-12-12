@@ -8,6 +8,7 @@
   <meta name="description"
     content="MADAD turns scattered university lectures, slides, and scans into one private offline study universe on your laptop.">
   <meta name="theme-color" content="#05040c">
+  <link rel="canonical" href="https://madad-edu.vercel.app/">
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./madad-symbol-white-hollow.svg" fetchpriority="high">
   <link rel="preload" as="image" href="./madad-wordmark-white.svg" fetchpriority="high">
@@ -142,7 +143,7 @@
       </nav>
       <div class="mobile-drawer-foot">
         <button type="button" class="btn-primary btn-full" data-open-guide>Get Started Offline</button>
-        <p class="mono-note">Windows 10 / 11 · Localhost Studio · Zero Cloud</p>
+        <p class="mono-note">Windows 10 / 11 · <a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a> · Zero Cloud</p>
       </div>
     </div>
   </div>
@@ -759,7 +760,7 @@
               <p class="care-desc">
                 Active recall, deterministic quizzes, and 60-day memory forecasts built from your notes.
               </p>
-              <p class="care-footnote">Runs locally at 127.0.0.1:8765.</p>
+              <p class="care-footnote">Available at <a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a>.</p>
             </div>
           </article>
         </div>
@@ -791,8 +792,8 @@
                 <dd>1.2 GB Self-Contained Bundle</dd>
               </div>
               <div class="about-spec-item">
-                <dt>02 · Studio</dt>
-                <dd>Localhost 127.0.0.1:8765</dd>
+                <dt>02 · Website</dt>
+                <dd><a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a></dd>
               </div>
               <div class="about-spec-item">
                 <dt>03 · Privacy</dt>
@@ -890,7 +891,7 @@
             </svg>
           </a>
           <p class="footer-brand-meta">MADAD · PRIVATE STUDY OBSERVATORY</p>
-          <p class="footer-brand-sub">LOCALHOST 127.0.0.1:8765 · ZERO CLOUD</p>
+          <p class="footer-brand-sub"><a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">MADAD-EDU.VERCEL.APP</a> · ZERO CLOUD</p>
         </div>
 
         <div class="footer-col">
@@ -946,8 +947,9 @@
     <div class="guide-modal-card" role="document">
       <div class="guide-modal-head">
         <div>
-          <span class="mono-label">LOCAL LAUNCH GUIDE · WINDOWS 10 / 11</span>
+          <span class="mono-label">MADAD DESKTOP · WINDOWS 10 / 11</span>
           <h2 id="guide-modal-title">Get Started with MADAD</h2>
+          <p class="guide-head-sub">Download the standalone installer or clone the source repository.</p>
         </div>
         <button type="button" class="modal-close" data-close-guide aria-label="Close setup guide">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -957,35 +959,90 @@
       </div>
 
       <div class="guide-modal-body">
-        <p class="guide-intro">
-          Run the full offline study workspace locally on your machine using either the standalone installer or source
-          build:
-        </p>
-
         <div class="guide-columns">
-          <div class="guide-box">
-            <h3>Option A · Windows Installer</h3>
-            <ol>
-              <li>Run <code>Madad_Setup_v3.exe</code> (1.2 GB offline bundle; no admin password or internet required).
-              </li>
-              <li>Click <strong>Add my notes</strong> and select your course folders, slides, or zips.</li>
-              <li>Confirm your proposed courses and press <strong>Build my sky</strong>.</li>
-            </ol>
+          <!-- Option A: Direct Release Installer -->
+          <div class="guide-box guide-box--featured">
+            <div class="guide-box-top">
+              <div class="guide-box-badges">
+                <span class="guide-pill guide-pill--accent">Recommended</span>
+                <span class="guide-meta">1.2 GB · .exe</span>
+              </div>
+              <h3>Windows Setup</h3>
+              <ol class="guide-steps">
+                <li>
+                  <span class="guide-step-num">01</span>
+                  <span>Download and run <code>Madad_Setup_v3.exe</code></span>
+                </li>
+                <li>
+                  <span class="guide-step-num">02</span>
+                  <span>Select your course folders to build your sky</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="guide-box-foot">
+              <a
+                class="btn-primary btn-full guide-action-btn"
+                href="https://github.com/iamkaleemsajjad-hue/Madad-Website/releases/download/v1.0.0/Madad_Setup_v3.exe"
+                download="Madad_Setup_v3.exe"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5v7.25m0 0L4.75 6.5M8 9.75l3.25-3.25M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Download Madad_Setup_v3.exe</span>
+              </a>
+              <p class="guide-caption">Release v1.0.0 · No admin password required</p>
+            </div>
           </div>
 
+          <!-- Option B: Clone & Run From Source -->
           <div class="guide-box">
-            <h3>Option B · Run from Source</h3>
-            <pre><code>pip install -r requirements.txt
+            <div class="guide-box-top">
+              <div class="guide-box-badges">
+                <span class="guide-pill">Source Code</span>
+                <span class="guide-meta">Git · Python</span>
+              </div>
+              <h3>Clone &amp; Run</h3>
+              <div class="guide-code-card">
+                <div class="guide-code-bar">
+                  <span>Terminal</span>
+                  <button type="button" class="guide-copy-btn" data-copy-target="guide-clone-code" aria-label="Copy setup commands">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M10.5 5.5V3.75A1.25 1.25 0 0 0 9.25 2.5h-5.5A1.25 1.25 0 0 0 2.5 3.75v5.5A1.25 1.25 0 0 0 3.75 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+                    </svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <pre><code id="guide-clone-code">git clone https://github.com/rehmanoncloud9/madad.git
+cd madad
+pip install -r requirements.txt
 engine\build.bat test
 python -m brain.studio</code></pre>
-            <p class="small-note">Opens Madad Studio locally at <code>http://127.0.0.1:8765</code>.</p>
+              </div>
+            </div>
+
+            <div class="guide-box-foot">
+              <a
+                class="btn-ghost btn-full guide-action-btn"
+                href="https://github.com/rehmanoncloud9/madad"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View Repository on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5m0 0H6.25M11 5v4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <p class="guide-caption">Full Python &amp; C++14 source code</p>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="guide-modal-foot">
-        <span class="mono-note">MIT Licensed · Zero Telemetry</span>
-        <button type="button" class="btn-primary" data-close-guide>Done</button>
+        <span class="mono-note">MIT Licensed · Zero Telemetry · <a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a></span>
+        <button type="button" class="btn-ghost guide-done-btn" data-close-guide>Close</button>
       </div>
     </div>
   </div>
