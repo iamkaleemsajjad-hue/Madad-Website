@@ -1,0 +1,87 @@
+/* ==========================================================================
+   MADAD Design System Tokens — Pink Cosmic Edition
+   Deep midnight cosmic backgrounds, soft rose & blush pinks, muted lavender,
+   and controlled magenta accents with 94% desktop viewport width.
+   ========================================================================== */
+
+:root {
+  /* Deep Midnight Cosmic Surfaces */
+  --bg-void: #05040c;
+  --bg-abyss: #090716;
+  --bg-navy: #0e0b22;
+  --bg-elevated: #161133;
+  --bg-panel: rgba(9, 7, 22, 0.82);
+  --bg-panel-solid: #0b091a;
+  --bg-hover: rgba(244, 114, 182, 0.08);
+
+  /* Ink & Hierarchy */
+  --text-primary: #fff7fa;
+  --text-secondary: #d7c7dc;
+  --text-muted: #9886a8;
+  --text-on-accent: #ffffff;
+
+  /* Pink Cosmic & Supporting Accents */
+  --accent-pink: #ff4d94;
+  --accent-pink-bright: #ff6ca8;
+  --accent-rose: #f472b6;
+  --accent-blush: #fbcfe8;
+  --accent-magenta-deep: #9d174d;
+  --accent-pink-glow: rgba(255, 77, 148, 0.38);
+  --accent-pink-soft: rgba(244, 114, 182, 0.14);
+  --accent-lavender: #a78bfa;
+  --accent-cyan: #38bdf8;
+  --accent-visor: #ff7b3b;
+
+  /* Borders & Focus */
+  --border-subtle: rgba(244, 214, 232, 0.1);
+  --border-medium: rgba(244, 190, 222, 0.22);
+  --border-pink: rgba(244, 114, 182, 0.45);
+  --focus-ring: #ff6ca8;
+
+  /* Typography: Archivo Black (Hero), Orbitron (Section Headings), Plus Jakarta Sans (Body/Nav) */
+  --font-hero: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+  --font-display: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-h2: clamp(1.55rem, 3.6vw, 3.15rem);
+  --text-h3: clamp(1.2rem, 1.9vw, 1.55rem);
+  --text-lead: clamp(1rem, 1.25vw, 1.14rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-mono: 0.78rem;
+
+  /* Global Layout & Spacing (Header stays 90%/1480px; sections have extra side breathing space) */
+  --nav-width: 90%;
+  --nav-max: 1480px;
+  --container-width: 85%;
+  --container-max: 1360px;
+  --section-gap: clamp(3.5rem, 6vw, 5.5rem);
+
+  /* Fluid Type Scale */
+  --text-h2: clamp(1.4rem, 3.5vw, 3.1rem);
+
+  /* Radii & Shadows */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-deep: 0 28px 80px rgba(3, 2, 10, 0.78);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 360ms;
+
+  /* Z-Layers */
+  --z-bg: 1;
+  --z-text-back: 2;
+  --z-astronaut: 3;
+  --z-text-front: 4;
+  --z-ui: 5;
+  --z-nav: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+}

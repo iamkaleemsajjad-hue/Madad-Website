@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MADAD — One Sky</title>
+  <meta name="description"
+    content="MADAD turns scattered university lectures, slides, and scans into one private offline study universe on your laptop.">
+  <meta name="theme-color" content="#05040c">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+
+  <!-- 3-Font System: Archivo Black (Hero Wordmark), Orbitron (Futuristic Headings), Plus Jakarta Sans (Body/Nav) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/main.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Minimal Reference-Inspired Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" aria-label="MADAD Home">
+        <img class="brand-logo" src="./madad-logo.svg" alt="MADAD" width="125" height="28">
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#hero" data-nav="hero" aria-current="page">Home</a>
+          <a href="#explore" data-nav="explore">Explore</a>
+          <a href="#universe" data-nav="universe">Universe</a>
+          <a href="#about" data-nav="about">About</a>
+        </nav>
+
+        <button type="button" class="btn-nav-cta" data-open-guide>Get Started</button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer"
+          aria-label="Open navigation menu">
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <nav aria-label="Mobile navigation">
+        <a href="#hero" data-mobile-link>Home</a>
+        <a href="#explore" data-mobile-link>Explore</a>
+        <a href="#universe" data-mobile-link>Knowledge Universe</a>
+        <a href="#about" data-mobile-link>About</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <button type="button" class="btn-primary btn-full" data-open-guide>Get Started Offline</button>
+        <p class="mono-note">Windows 10 / 11 · Localhost Studio · Zero Cloud</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- Preserved 5-Layer Hero with Soft Pink/Rose Gradient & Depth Masking -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">One Sky — MADAD Offline Study Observatory</h1>
+
+      <!-- Layer 1: Cosmic Sunrise Background -->
+      <div class="hero-bg-layer" aria-hidden="true">
+        <img class="hero-bg-img" id="hero-bg-img" src="./Cosmic Sunrise Over Earth.png" alt="" fetchpriority="high">
+        <div class="hero-edge-vignette"></div>
+      </div>
+
+      <!-- Layer 2: Soft Rose/Pink Gradient Headline with Central Astronaut Cutout Mask -->
+      <div class="hero-wordmark-stage hero-wordmark-back" aria-hidden="true">
+        <svg class="hero-wordmark-svg" id="hero-wordmark-svg" viewBox="0 0 1200 240"
+          preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="hero-rose-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff5f9" />
+              <stop offset="48%" stop-color="#ffcae0" />
+              <stop offset="100%" stop-color="#f472b6" />
+            </linearGradient>
+            <radialGradient id="astronaut-cutout-grad" gradientUnits="userSpaceOnUse" cx="585" cy="120" r="235" fx="585"
+              fy="120" gradientTransform="translate(585 120) scale(1 1.75) translate(-585 -120)">
+              <stop offset="0%" stop-color="#000000" />
+              <stop offset="52%" stop-color="#000000" />
+              <stop offset="76%" stop-color="#666666" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </radialGradient>
+            <mask id="headline-cutout-mask">
+              <rect x="0" y="0" width="1200" height="240" fill="#ffffff" />
+              <rect x="0" y="0" width="1200" height="240" fill="url(#astronaut-cutout-grad)" />
+            </mask>
+          </defs>
+          <text class="hero-wordmark-text" x="600" y="128" text-anchor="middle" dominant-baseline="central"
+            fill="url(#hero-rose-gradient)" mask="url(#headline-cutout-mask)">ONE SKY</text>
+        </svg>
+      </div>
+
+      <!-- Layer 3: Drifting Astronaut (2D Front Cutout Floating in 3D Space) -->
+      <div class="hero-astronaut-layer" id="hero-astronaut-layer" aria-hidden="true">
+        <div class="hero-astronaut-rig" id="hero-astronaut-rig">
+          <img class="astro-face" id="astro-face-front" src="./Drifting Astronaut with Fiery Visor.png" alt="" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+
+      <!-- Layer 4: Synchronized Transparent Glass + Soft Rose Outline Front Headline -->
+      <div class="hero-wordmark-stage hero-wordmark-front" aria-hidden="true">
+        <svg class="hero-wordmark-svg" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid meet">
+          <text class="hero-wordmark-text" x="600" y="128" text-anchor="middle" dominant-baseline="central"
+            fill="rgba(255, 198, 224, 0.05)" stroke="rgba(255, 182, 217, 0.84)" stroke-width="1.6"
+            vector-effect="non-scaling-stroke">ONE SKY</text>
+        </svg>
+      </div>
+
+      <!-- Layer 5: Supporting Sentence & Primary CTA -->
+      <div class="hero-ui-layer">
+        <p class="hero-subtitle">
+          Your whole degree — sorted, source-cited, and remembered offline on your laptop.
+        </p>
+
+        <div class="hero-cta-wrap">
+          <a href="#universe" class="btn-primary">Explore Your Sky</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Light Pink & White Animated Journey-Path Section (#explore) -->
+    <section class="section explore" id="explore" aria-labelledby="explore-title">
+      <div class="explore-grid-bg" aria-hidden="true"></div>
+
+      <div class="container journey-stage" id="journey-stage">
+        <div class="journey-intro reveal">
+          <div class="journey-kicker">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1l1.8 5.2L15 8l-5.2 1.8L8 15l-1.8-5.2L1 8l5.2-1.8L8 1z" fill="#e11d74" />
+            </svg>
+            <span>MADAD WORKFLOW</span>
+          </div>
+          <h2 class="section-title" id="explore-title">ONE QUIET <span class="title-outline">SCREEN.</span></h2>
+          <p class="section-sub">
+            Hand MADAD your messy lecture folders. Every answer traces directly back to your own pages—with the Wi-Fi
+            off.
+          </p>
+          <a class="journey-link" href="#universe">
+            <span>See how it maps your sky</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10m0 0L9.2 4.2M13 8l-3.8 3.8" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Continuous Flowing S-Curve SVG Path (Top Border to Bottom Border) -->
+        <svg class="journey-svg" id="journey-svg" viewBox="0 0 1200 1260" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="journey-pink-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6ca8" />
+              <stop offset="50%" stop-color="#e11d74" />
+              <stop offset="100%" stop-color="#fb7185" />
+            </linearGradient>
+          </defs>
+          <path class="journey-path-track"
+            d="M 640 0 C 640 140, 760 150, 760 290 C 760 430, 440 420, 440 560 C 440 700, 780 690, 780 830 C 780 950, 460 940, 460 1060 C 460 1165, 570 1225, 600 1260" />
+          <path class="journey-path-active" id="journey-path"
+            d="M 640 0 C 640 140, 760 150, 760 290 C 760 430, 440 420, 440 560 C 440 700, 780 690, 780 830 C 780 950, 460 940, 460 1060 C 460 1165, 570 1225, 600 1260" />
+          <g id="journey-beacon" transform="translate(640, 0)" opacity="0">
+            <circle class="journey-beacon-halo" r="18" />
+            <circle class="journey-beacon-ring" r="8" />
+            <circle class="journey-beacon-core" r="3.5" />
+          </g>
+        </svg>
+
+        <!-- Four Alternating Milestones Along the Curve -->
+        <ol class="journey-milestones">
+          <li class="milestone milestone-1 milestone-right" data-milestone="0" data-anchor-x="760" data-anchor-y="290">
+            <div class="milestone-node" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="11" stroke="#160c24" stroke-width="1.6" stroke-dasharray="3 3" />
+                <path d="M18 6l2 5.5L25.5 13.5 20 15.5 18 21l-2-5.5-5.5-2 5.5-2L18 6z" fill="#ff4d94" />
+                <circle cx="27" cy="25" r="2.5" fill="#fb7185" />
+                <circle cx="9" cy="24" r="2" fill="#160c24" />
+              </svg>
+            </div>
+            <div class="milestone-copy">
+              <span class="milestone-num">01</span>
+              <h3 class="milestone-title">Organized Sky</h3>
+              <p class="milestone-desc">Sorts nested folders, PDFs, slides, and OCR scans into courses across semesters
+                without touching your originals.</p>
+              <span class="milestone-tag">Zero Cloud</span>
+            </div>
+          </li>
+
+          <li class="milestone milestone-2 milestone-left" data-milestone="1" data-anchor-x="440" data-anchor-y="560">
+            <div class="milestone-node" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect x="7" y="7" width="22" height="22" rx="4" stroke="#160c24" stroke-width="1.7" />
+                <path d="M12 14h12M12 19h8" stroke="#160c24" stroke-width="1.7" stroke-linecap="round" />
+                <circle cx="24" cy="23" r="4" fill="#ff4d94" />
+                <path d="M22.5 23l1 1 2-2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="milestone-copy">
+              <span class="milestone-num">02</span>
+              <h3 class="milestone-title">Grounded Ask</h3>
+              <p class="milestone-desc">Verifies every generated sentence against your retrieved pages—or honestly
+                refuses to guess when notes lack support.</p>
+              <span class="milestone-tag">Page Cited</span>
+            </div>
+          </li>
+
+          <li class="milestone milestone-3 milestone-right" data-milestone="2" data-anchor-x="780" data-anchor-y="830">
+            <div class="milestone-node" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M8 10.5C8 9.1 9.1 8 10.5 8H18v20h-7.5A2.5 2.5 0 0 1 8 25.5v-15z" stroke="#160c24"
+                  stroke-width="1.7" />
+                <path d="M28 10.5c0-1.4-1.1-2.5-2.5-2.5H18v20h7.5a2.5 2.5 0 0 0 2.5-2.5v-15z" stroke="#160c24"
+                  stroke-width="1.7" />
+                <path d="M12 14h3M21 14h3M21 18h3" stroke="#e11d74" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="milestone-copy">
+              <span class="milestone-num">03</span>
+              <h3 class="milestone-title">Study Desk</h3>
+              <p class="milestone-desc">Guides each lecture through warm-up priming, focused reading, and closed-book
+                recall that surfaces missed concepts.</p>
+              <span class="milestone-tag">Active Recall</span>
+            </div>
+          </li>
+
+          <li class="milestone milestone-4 milestone-left" data-milestone="3" data-anchor-x="460" data-anchor-y="1060">
+            <div class="milestone-node" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M7 25c4-9 8-13 11-13s6 9 11 2" stroke="#160c24" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="18" cy="12" r="3" fill="#ff4d94" />
+                <circle cx="29" cy="14" r="3" fill="#fb7185" />
+                <path d="M7 28h22" stroke="#160c24" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.4" />
+              </svg>
+            </div>
+            <div class="milestone-copy">
+              <span class="milestone-num">04</span>
+              <h3 class="milestone-title">Exam Recall</h3>
+              <p class="milestone-desc">Forecasts memory decay up to 60 days ahead with FSRS-4.5 scheduling and exact
+                deterministic practice quizzes.</p>
+              <span class="milestone-tag">60-Day FSRS</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Knowledge Universe (#universe) -->
+    <section class="section universe" id="universe" aria-labelledby="universe-title">
+      <div class="container">
+        <div class="universe-header reveal">
+          <h2 class="section-title" id="universe-title">YOUR DEGREE <span class="title-outline">IN STARLIGHT.</span>
+          </h2>
+          <p class="section-sub">
+            Courses orbit as semantic nebulae, citations weave constellations, and stars cool as recall fades.
+          </p>
+        </div>
+
+        <div class="observatory-shell reveal">
+          <div class="observatory-controls">
+            <div class="obs-modes" role="tablist" aria-label="Knowledge Universe visualization mode">
+              <button type="button" role="tab" aria-selected="true" class="obs-mode is-active" data-uni-mode="sky">Sky
+                Systems</button>
+              <button type="button" role="tab" aria-selected="false" class="obs-mode" data-uni-mode="ask">Ask
+                Constellation</button>
+              <button type="button" role="tab" aria-selected="false" class="obs-mode" data-uni-mode="path">Course
+                Path</button>
+              <button type="button" role="tab" aria-selected="false" class="obs-mode" data-uni-mode="memory">FSRS
+                Horizon</button>
+            </div>
+
+            <div class="obs-semesters" role="group" aria-label="Filter courses by semester">
+              <button type="button" class="sem-btn is-active" data-uni-sem="all">All Semesters</button>
+              <button type="button" class="sem-btn" data-uni-sem="1">Sem 1</button>
+              <button type="button" class="sem-btn" data-uni-sem="2">Sem 2</button>
+              <button type="button" class="sem-btn" data-uni-sem="3">Sem 3</button>
+            </div>
+          </div>
+
+          <div class="observatory-viewport">
+            <canvas id="universe-canvas"
+              aria-label="Interactive 3D star map of 11 university courses across 3 semesters"></canvas>
+            <div class="universe-labels" id="universe-labels" aria-hidden="true"></div>
+
+            <div class="fsrs-hud" id="fsrs-hud" hidden>
+              <div class="fsrs-hud-top">
+                <span class="mono-label">FSRS-4.5 RETENTION FORECAST</span>
+                <strong class="fsrs-readout" id="fsrs-readout">Day 0 · ~94% Retained</strong>
+              </div>
+              <label class="visually-hidden" for="fsrs-slider">Days forward from today</label>
+              <input id="fsrs-slider" type="range" min="0" max="60" value="0">
+              <div class="fsrs-scale">
+                <span>Today</span>
+                <span>Day 14</span>
+                <span>Day 30</span>
+                <span>Day 60</span>
+              </div>
+            </div>
+
+            <aside class="obs-inspector" id="obs-inspector" aria-live="polite">
+              <div class="inspector-head">
+                <span class="mono-label" id="obs-mode-badge">MODE · SKY OVERVIEW</span>
+                <span class="inspector-tag">Static Showcase</span>
+              </div>
+              <h3 id="obs-card-title">11 Courses · 3 Semesters</h3>
+              <p id="obs-card-body">
+                Star proximity reflects semantic closeness across passages. Select a course or switch modes to inspect
+                constellations, lecture order, or memory cooling.
+              </p>
+              <dl class="inspector-metrics" id="obs-card-metrics">
+                <div>
+                  <dt>Passages</dt>
+                  <dd>38,959</dd>
+                </div>
+                <div>
+                  <dt>Topics</dt>
+                  <dd>101</dd>
+                </div>
+                <div>
+                  <dt>Files</dt>
+                  <dd>496</dd>
+                </div>
+              </dl>
+              <div class="obs-course-pills" id="obs-course-pills" aria-label="Focus a course system"></div>
+            </aside>
+          </div>
+
+          <div class="observatory-footer">
+            <span class="mono-note">Drag to orbit · Scroll to zoom · Double-click to reset</span>
+            <span class="mono-note">Demo library visualization · Runs offline locally</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Light Pink & White Dual-Card Showcase (#care) -->
+    <section class="section care-showcase" id="care" aria-label="MADAD Offline Guarantees and Guided Exam Recall">
+      <div class="care-grid-bg" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="care-grid">
+          <!-- Left Card: Textured Pink Ribbon + Infinite Scrolling Local Status Stack -->
+          <article class="care-card care-card--status reveal">
+            <div class="care-visual care-visual--ribbon" aria-hidden="true">
+              <div class="status-viewport">
+                <!-- Pending Layer (Visible Above Ribbon) -->
+                <div class="status-layer status-layer--pending">
+                  <div class="status-track">
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">OCR scan · Queued</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">Course sort · Scheduled</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">C++14 index · Running</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">Citations · Checking</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">Local vault · Syncing</span>
+                    </div>
+                    <!-- Seamless Loop Duplicate -->
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">OCR scan · Queued</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">Course sort · Scheduled</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">C++14 index · Running</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">Citations · Checking</span>
+                    </div>
+                    <div class="status-row status-row--muted">
+                      <span class="status-icon status-icon--pending"><svg viewBox="0 0 16 16" fill="none">
+                          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M8 4.8v3.4l2.2 1.3" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        </svg></span>
+                      <span class="status-label">Local vault · Syncing</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Verified Layer (Visible Below Ribbon) -->
+                <div class="status-layer status-layer--verified">
+                  <div class="status-track">
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">OCR scan · Indexed</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">Course sort · Sorted</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">C++14 search · Active</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">Citations · Verified</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">Zero cloud · Protected</span>
+                    </div>
+                    <!-- Seamless Loop Duplicate -->
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">OCR scan · Indexed</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">Course sort · Sorted</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">C++14 search · Active</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">Citations · Verified</span>
+                    </div>
+                    <div class="status-row status-row--live">
+                      <span class="status-icon status-icon--done"><svg viewBox="0 0 16 16" fill="none">
+                          <path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></span>
+                      <span class="status-label">Zero cloud · Protected</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="care-ribbon">
+                <svg class="care-ribbon-svg" viewBox="0 0 600 130" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="care-ribbon-grad" x1="0%" y1="30%" x2="100%" y2="70%">
+                      <stop offset="0%" stop-color="#831843" />
+                      <stop offset="32%" stop-color="#be185d" />
+                      <stop offset="68%" stop-color="#e11d74" />
+                      <stop offset="100%" stop-color="#ff5ea3" />
+                    </linearGradient>
+                    <filter id="care-ribbon-grain" x="0%" y="0%" width="100%" height="100%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="7" result="noise" />
+                      <feColorMatrix type="saturate" values="0" in="noise" result="mono" />
+                      <feComponentTransfer in="mono" result="soft">
+                        <feFuncA type="linear" slope="0.16" />
+                      </feComponentTransfer>
+                    </filter>
+                    <clipPath id="care-ribbon-clip">
+                      <path d="M0 0 Q0 34 44 34 L556 34 Q600 34 600 0 L600 130 Q600 96 556 96 L44 96 Q0 96 0 130 Z" />
+                    </clipPath>
+                  </defs>
+                  <g clip-path="url(#care-ribbon-clip)">
+                    <rect x="0" y="0" width="600" height="130" fill="url(#care-ribbon-grad)" />
+                    <rect x="0" y="0" width="600" height="130" filter="url(#care-ribbon-grain)" opacity="0.9" />
+                  </g>
+                </svg>
+                <div class="care-ribbon-brand">
+                  <svg viewBox="0 0 32 32" width="22" height="22">
+                    <path d="M16 2l3.4 10.6L30 16l-10.6 3.4L16 30l-3.4-10.6L2 16l10.6-3.4z" fill="currentColor" />
+                  </svg>
+                  <span>MADAD</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="care-body">
+              <span class="care-kicker">MADAD ENGINE</span>
+              <h3 class="care-title">Built to run with the Wi-Fi off.</h3>
+              <p class="care-desc">
+                Course sorting, C++14 search, OCR, and sentence checks run offline on your own laptop.
+              </p>
+              <ul class="care-tags" aria-label="Included local capabilities">
+                <li>Sorting</li>
+                <li>C++14 Search</li>
+                <li>OCR</li>
+                <li>Citations</li>
+                <li>Offline</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Right Card: Orbiting Border Beam + Animated Study Funnel + Recall Pills -->
+          <article class="care-card care-card--funnel reveal">
+            <div class="care-border-beam" aria-hidden="true"></div>
+            <div class="care-edge-glow" aria-hidden="true"></div>
+
+            <div class="care-visual care-visual--funnel" aria-hidden="true">
+              <svg class="funnel-svg" viewBox="0 0 560 220" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="care-funnel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f9edf3" stop-opacity="0.35" />
+                    <stop offset="55%" stop-color="#f6e3ed" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#f3d5e5" stop-opacity="0.85" />
+                  </linearGradient>
+                </defs>
+                <path d="M 70 0 C 125 68, 224 98, 252 162 L 308 162 C 336 98, 435 68, 490 0 Z"
+                  fill="url(#care-funnel-grad)" />
+              </svg>
+
+              <!-- Continuously Flowing Input Material Badges Inside Funnel -->
+              <div class="funnel-nodes">
+                <span class="funnel-node funnel-node--1">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M6 3.5h5.5L15 7v9.5H6z" stroke="#d61f69" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M11.5 3.5V7H15" stroke="#d61f69" stroke-width="1.5" />
+                  </svg>
+                </span>
+                <span class="funnel-node funnel-node--2">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <rect x="3.5" y="4.5" width="13" height="9.5" rx="1.8" stroke="#7c3aed" stroke-width="1.5" />
+                    <path d="M7 16.5h6" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="funnel-node funnel-node--3">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M4.5 6.5V4.8h1.7M13.8 4.8h1.7v1.7M15.5 13.5v1.7h-1.7M6.2 15.2H4.5v-1.7" stroke="#e11d48"
+                      stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M7 10h6" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="funnel-node funnel-node--4">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h3l1.4 1.6H15a1.5 1.5 0 0 1 1.5 1.5V14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 14V6.5z"
+                      stroke="#be185d" stroke-width="1.5" />
+                  </svg>
+                </span>
+                <span class="funnel-node funnel-node--5">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M6 6.5h8M6 10h8M6 13.5h5" stroke="#db2777" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="funnel-node funnel-node--6">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="5.5" stroke="#6d28d9" stroke-width="1.5" />
+                    <path d="M10 7.2v5.6M7.2 10h5.6" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+
+                <span class="funnel-spark funnel-spark--1"></span>
+                <span class="funnel-spark funnel-spark--2"></span>
+                <span class="funnel-spark funnel-spark--3"></span>
+                <span class="funnel-spark funnel-spark--4"></span>
+              </div>
+
+              <!-- Glowing Pink Emblem at Funnel Neck -->
+              <div class="funnel-emblem">
+                <svg viewBox="0 0 32 32" width="26" height="26">
+                  <path d="M16 2l3.4 10.6L30 16l-10.6 3.4L16 30l-3.4-10.6L2 16l10.6-3.4z" fill="#ffffff" />
+                </svg>
+              </div>
+
+              <!-- Continuously Emerging Output Pills -->
+              <div class="funnel-outputs">
+                <div class="funnel-pill funnel-pill--1">
+                  <span class="funnel-pill-dot"><svg viewBox="0 0 12 12" fill="none">
+                      <path d="M6 1l1.2 3.8L11 6 7.2 7.2 6 11 4.8 7.2 1 6l3.8-1.2z" fill="currentColor" />
+                    </svg></span>
+                  <span>Page cited</span>
+                </div>
+                <div class="funnel-pill funnel-pill--2">
+                  <span class="funnel-pill-dot"><svg viewBox="0 0 12 12" fill="none">
+                      <path d="M6 1l1.2 3.8L11 6 7.2 7.2 6 11 4.8 7.2 1 6l3.8-1.2z" fill="currentColor" />
+                    </svg></span>
+                  <span>Recall ready</span>
+                </div>
+                <div class="funnel-pill funnel-pill--3">
+                  <span class="funnel-pill-dot"><svg viewBox="0 0 12 12" fill="none">
+                      <path d="M6 1l1.2 3.8L11 6 7.2 7.2 6 11 4.8 7.2 1 6l3.8-1.2z" fill="currentColor" />
+                    </svg></span>
+                  <span>Quiz built</span>
+                </div>
+                <div class="funnel-pill funnel-pill--4">
+                  <span class="funnel-pill-dot"><svg viewBox="0 0 12 12" fill="none">
+                      <path d="M6 1l1.2 3.8L11 6 7.2 7.2 6 11 4.8 7.2 1 6l3.8-1.2z" fill="currentColor" />
+                    </svg></span>
+                  <span>Course mapped</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="care-body">
+              <span class="care-badge">FSRS-4.5 · Adaptive</span>
+              <h3 class="care-title">Guided Exam Recall</h3>
+              <p class="care-desc">
+                Active recall, deterministic quizzes, and 60-day memory forecasts built from your notes.
+              </p>
+              <p class="care-footnote">Runs locally at 127.0.0.1:8765.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Section: Full-Size Cosmic Planet Background (#about) -->
+    <section class="section about-cta" id="about" aria-labelledby="cta-title">
+      <div class="about-bg" aria-hidden="true">
+        <img class="about-planet-img" src="./Glowing Planet Amidst Purple Nebulae.png" alt="" loading="lazy">
+        <div class="about-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="about-panel reveal">
+          <div class="about-copy">
+            <h2 class="section-title" id="cta-title">YOUR NOTES. <span class="title-outline">YOUR LAPTOP.</span></h2>
+            <p class="section-sub">
+              Runs offline on Windows 10 and 11 with zero accounts, zero uploads, and zero subscriptions.
+            </p>
+            <div class="about-actions">
+              <button type="button" class="btn-primary" data-open-guide>Get Started Offline</button>
+              <a href="#explore" class="btn-ghost">Explore Features</a>
+            </div>
+
+            <dl class="about-specs">
+              <div class="about-spec-item">
+                <dt>01 · Bundle</dt>
+                <dd>1.2 GB Self-Contained Bundle</dd>
+              </div>
+              <div class="about-spec-item">
+                <dt>02 · Studio</dt>
+                <dd>Localhost 127.0.0.1:8765</dd>
+              </div>
+              <div class="about-spec-item">
+                <dt>03 · Privacy</dt>
+                <dd>0 External Requests</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="about-planet-spacer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Separate Professional Cosmic Footer + Interactive Dotted MADAD Wordmark -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-col footer-col-brand">
+          <a class="footer-brand" href="#hero" aria-label="MADAD Home">
+            <svg class="footer-star-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+              <path d="M16 2l3.4 10.6L30 16l-10.6 3.4L16 30l-3.4-10.6L2 16l10.6-3.4z" fill="#fff7fa" />
+            </svg>
+            <!-- Dotted Constellation MADAD Brand Logo (Pure White Dots) -->
+            <svg class="footer-dotted-word" viewBox="0 0 185 32" width="142" height="24" role="img" aria-label="MADAD">
+              <g fill="#ffffff">
+                <!-- M -->
+                <circle cx="4" cy="26" r="1.8" />
+                <circle cx="4" cy="20" r="1.8" />
+                <circle cx="4" cy="14" r="1.8" />
+                <circle cx="4" cy="8" r="1.8" />
+                <circle cx="4" cy="4" r="1.8" />
+                <circle cx="9" cy="9" r="1.7" />
+                <circle cx="14" cy="15" r="1.7" />
+                <circle cx="19" cy="9" r="1.7" />
+                <circle cx="24" cy="4" r="1.8" />
+                <circle cx="24" cy="8" r="1.8" />
+                <circle cx="24" cy="14" r="1.8" />
+                <circle cx="24" cy="20" r="1.8" />
+                <circle cx="24" cy="26" r="1.8" />
+                <!-- A -->
+                <circle cx="38" cy="26" r="1.8" />
+                <circle cx="40" cy="20" r="1.8" />
+                <circle cx="43" cy="14" r="1.8" />
+                <circle cx="46" cy="8" r="1.8" />
+                <circle cx="49" cy="4" r="1.8" />
+                <circle cx="45" cy="18" r="1.6" />
+                <circle cx="53" cy="18" r="1.6" />
+                <circle cx="52" cy="8" r="1.8" />
+                <circle cx="55" cy="14" r="1.8" />
+                <circle cx="58" cy="20" r="1.8" />
+                <circle cx="60" cy="26" r="1.8" />
+                <!-- D -->
+                <circle cx="74" cy="4" r="1.8" />
+                <circle cx="74" cy="10" r="1.8" />
+                <circle cx="74" cy="16" r="1.8" />
+                <circle cx="74" cy="22" r="1.8" />
+                <circle cx="74" cy="26" r="1.8" />
+                <circle cx="80" cy="4" r="1.8" />
+                <circle cx="86" cy="5" r="1.7" />
+                <circle cx="91" cy="9" r="1.8" />
+                <circle cx="93" cy="15" r="1.8" />
+                <circle cx="91" cy="21" r="1.8" />
+                <circle cx="86" cy="25" r="1.7" />
+                <circle cx="80" cy="26" r="1.8" />
+                <!-- A -->
+                <circle cx="107" cy="26" r="1.8" />
+                <circle cx="109" cy="20" r="1.8" />
+                <circle cx="112" cy="14" r="1.8" />
+                <circle cx="115" cy="8" r="1.8" />
+                <circle cx="118" cy="4" r="1.8" />
+                <circle cx="114" cy="18" r="1.6" />
+                <circle cx="122" cy="18" r="1.6" />
+                <circle cx="121" cy="8" r="1.8" />
+                <circle cx="124" cy="14" r="1.8" />
+                <circle cx="127" cy="20" r="1.8" />
+                <circle cx="129" cy="26" r="1.8" />
+                <!-- D -->
+                <circle cx="143" cy="4" r="1.8" />
+                <circle cx="143" cy="10" r="1.8" />
+                <circle cx="143" cy="16" r="1.8" />
+                <circle cx="143" cy="22" r="1.8" />
+                <circle cx="143" cy="26" r="1.8" />
+                <circle cx="149" cy="4" r="1.8" />
+                <circle cx="155" cy="5" r="1.7" />
+                <circle cx="160" cy="9" r="1.8" />
+                <circle cx="162" cy="15" r="1.8" />
+                <circle cx="160" cy="21" r="1.8" />
+                <circle cx="155" cy="25" r="1.7" />
+                <circle cx="149" cy="26" r="1.8" />
+              </g>
+            </svg>
+          </a>
+          <p class="footer-brand-meta">MADAD · PRIVATE STUDY OBSERVATORY</p>
+          <p class="footer-brand-sub">LOCALHOST 127.0.0.1:8765 · ZERO CLOUD</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#universe">Universe</a></li>
+            <li><a href="#about">About</a></li>
+            <li><button type="button" data-open-guide>Setup Guide</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Capabilities</h4>
+          <ul>
+            <li><a href="#explore">Organized Sky</a></li>
+            <li><a href="#explore">Grounded Ask</a></li>
+            <li><a href="#explore">Study Desk</a></li>
+            <li><a href="#universe">Exam Recall</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-contact">
+          <h4>Contact &amp; Launch</h4>
+          <p class="footer-contact-item"><a href="mailto:hello@madad.study">hello@madad.study</a></p>
+          <p class="footer-contact-note">Windows 10 / 11 · Offline Desktop</p>
+          <button type="button" class="btn-primary footer-cta-btn" data-open-guide>
+            <span>Get Started Offline</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10m0 0L9.2 4.2M13 8l-3.8 3.8" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <span class="mono-note">Offline Study Observatory · MIT Licensed</span>
+        <a class="footer-top-link" href="#hero">Back to top &uarr;</a>
+      </div>
+    </div>
+
+    <!-- Interactive Cursor-Dispersing Dotted MADAD Wordmark -->
+    <div class="footer-dots-wrap">
+      <canvas id="footer-dots-canvas" aria-label="Interactive dotted MADAD wordmark"></canvas>
+    </div>
+  </footer>
+
+  <!-- Quickstart Setup Modal -->
+  <div class="guide-modal" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" hidden>
+    <div class="guide-modal-backdrop" data-close-guide></div>
+    <div class="guide-modal-card" role="document">
+      <div class="guide-modal-head">
+        <div>
+          <span class="mono-label">LOCAL LAUNCH GUIDE · WINDOWS 10 / 11</span>
+          <h2 id="guide-modal-title">Get Started with MADAD</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-guide aria-label="Close setup guide">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M4.5 4.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="guide-modal-body">
+        <p class="guide-intro">
+          Run the full offline study workspace locally on your machine using either the standalone installer or source
+          build:
+        </p>
+
+        <div class="guide-columns">
+          <div class="guide-box">
+            <h3>Option A · Windows Installer</h3>
+            <ol>
+              <li>Run <code>Madad_Setup_v3.exe</code> (1.2 GB offline bundle; no admin password or internet required).
+              </li>
+              <li>Click <strong>Add my notes</strong> and select your course folders, slides, or zips.</li>
+              <li>Confirm your proposed courses and press <strong>Build my sky</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="guide-box">
+            <h3>Option B · Run from Source</h3>
+            <pre><code>pip install -r requirements.txt
+engine\build.bat test
+python -m brain.studio</code></pre>
+            <p class="small-note">Opens Madad Studio locally at <code>http://127.0.0.1:8765</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-modal-foot">
+        <span class="mono-note">MIT Licensed · Zero Telemetry</span>
+        <button type="button" class="btn-primary" data-close-guide>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>

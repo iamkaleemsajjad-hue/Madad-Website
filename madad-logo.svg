@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="170" viewBox="0 0 760 170" role="img" aria-labelledby="title desc">
+  <title id="title">MADAD</title>
+  <desc id="desc">Ivory four-point star symbol followed by the MADAD wordmark.</desc>
+  <g fill="#F4F5FF">
+    <path d="M76 7 L96 72 L161 92 L96 112 L76 177 L56 112 L-9 92 L56 72 Z" transform="translate(9 -7)"/>
+    <text x="190" y="127" font-family="'Arial', 'Helvetica Neue', sans-serif" font-size="112" font-weight="700" letter-spacing="15">MADAD</text>
+  </g>
+</svg>
