@@ -170,6 +170,7 @@ export function initKnowledgeUniverse({
   inspectorMetrics,
   inspectorBadge,
   coursePillsContainer,
+  resetBtn,
 }) {
   if (!canvas) return null;
 
@@ -194,8 +195,8 @@ export function initKnowledgeUniverse({
   scene.background = new THREE.Color(0x05040c);
 
   const camera = new THREE.PerspectiveCamera(46, 1, 0.5, 450);
-  const defaultCamPos = new THREE.Vector3(6, 16, 48);
-  const defaultTarget = new THREE.Vector3(-2, 2, -2);
+  const defaultCamPos = new THREE.Vector3(4, 15, 49);
+  const defaultTarget = new THREE.Vector3(-1, 2, -3);
   camera.position.copy(defaultCamPos);
 
   const controls = new OrbitControls(camera, canvas);
@@ -449,6 +450,7 @@ export function initKnowledgeUniverse({
       btn.type = 'button';
       btn.className = 'uni-star-label';
       btn.textContent = course.name;
+      btn.style.setProperty('--label-hue', course.hue);
       btn.addEventListener('click', () => focusCourse(course.id));
       labelsContainer.appendChild(btn);
       labelNodes.push({
@@ -460,17 +462,26 @@ export function initKnowledgeUniverse({
     });
   }
 
-  // --- Course Quick-Select Pills inside Inspector ---
+  // --- Course Quick-Select Index inside Inspector ---
   if (coursePillsContainer) {
     coursePillsContainer.innerHTML = '';
     COURSES.forEach((course) => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'course-chip';
-      chip.textContent = course.name;
-      chip.dataset.courseId = course.id;
-      chip.addEventListener('click', () => focusCourse(course.id));
-      coursePillsContainer.appendChild(chip);
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'course-row';
+      row.setAttribute('role', 'listitem');
+      row.dataset.courseId = course.id;
+      row.dataset.sem = String(course.semester);
+      row.style.setProperty('--course-hue', course.hue);
+      row.innerHTML = `<span class="course-dot" aria-hidden="true"></span><span class="course-name">${course.name}</span><span class="course-sem">S${course.semester}</span>`;
+      row.addEventListener('click', () => {
+        if (focusedCourseId === course.id) {
+          setMode(currentMode);
+        } else {
+          focusCourse(course.id);
+        }
+      });
+      coursePillsContainer.appendChild(row);
     });
   }
 
@@ -498,8 +509,11 @@ export function initKnowledgeUniverse({
   }
 
   function updateCoursePillState() {
+    if (resetBtn) {
+      resetBtn.hidden = !focusedCourseId;
+    }
     if (!coursePillsContainer) return;
-    coursePillsContainer.querySelectorAll('.course-chip').forEach((el) => {
+    coursePillsContainer.querySelectorAll('.course-row').forEach((el) => {
       el.classList.toggle('is-active', el.dataset.courseId === focusedCourseId);
     });
   }
@@ -563,6 +577,13 @@ export function initKnowledgeUniverse({
       const muted = semNum && node.course.semester !== semNum;
       node.el.classList.toggle('is-dim', Boolean(muted));
     });
+
+    if (coursePillsContainer) {
+      coursePillsContainer.querySelectorAll('.course-row').forEach((el) => {
+        const muted = semNum && Number(el.dataset.sem) !== semNum;
+        el.classList.toggle('is-dim', Boolean(muted));
+      });
+    }
   }
 
   function focusCourse(courseId) {
@@ -584,9 +605,9 @@ export function initKnowledgeUniverse({
     flyTo(target, new THREE.Vector3(6, 5, course.radius * 2.5));
 
     setInspector(
-      `SEMESTER ${course.semester} · COURSE SYSTEM`,
+      `SEMESTER ${course.semester}`,
       course.name,
-      `Sample topics: ${course.sampleTopics.join(' · ')}. Inside MADAD, clicking any star inside this cluster opens the exact textbook or lecture page.`,
+      `Key topics: ${course.sampleTopics.join(', ')}.`,
       [
         ['Passages', course.passages.toLocaleString()],
         ['Topics', String(course.topics)],
@@ -617,9 +638,9 @@ export function initKnowledgeUniverse({
       uniforms.uDim.value = 0;
       flyTo(defaultTarget, defaultCamPos.clone().sub(defaultTarget));
       setInspector(
-        'MODE · SKY OVERVIEW',
+        'SKY OVERVIEW',
         '11 Courses · 3 Semesters',
-        'Inside each course nebula, star proximity reflects semantic closeness across passages—not random placement. Select a course below or drag the 3D sky to explore.',
+        'Semantic star clusters across your local library. Select a course below or drag to orbit.',
         [
           ['Passages', '38,959'],
           ['Topics', '101'],
@@ -646,12 +667,12 @@ export function initKnowledgeUniverse({
       flyTo(new THREE.Vector3(...dbs.pos), new THREE.Vector3(7, 5, 19));
 
       setInspector(
-        'MODE · ASK CONSTELLATION',
+        'ASK CONSTELLATION',
         '“What is a primary key?”',
-        'Ask retrieves the nearest passages, checks numbers and judge confidence (≥ 0.95), and weaves a constellation across supporting source stars in Database Systems.',
+        'Retrieves verified passages and links supporting source stars inside Database Systems.',
         [
           ['Source', 'ERD.pdf p.15'],
-          ['Checker', '58 / 60'],
+          ['Checks', '58 / 60'],
           ['Latency', '2.0 ms'],
         ],
       );
@@ -675,12 +696,12 @@ export function initKnowledgeUniverse({
       flyTo(new THREE.Vector3(...oop.pos), new THREE.Vector3(6, 5, 20));
 
       setInspector(
-        'MODE · COURSE PATH',
+        'COURSE PATH',
         'Object Oriented Programming',
-        'Lectures are ordered first-to-last using dated week folders, numbered slides, and semantic similarity—tracing an ordered study path through all 11 stops.',
+        'Orders lectures from week one to finals into a continuous 11-stop study sequence.',
         [
-          ['Stops', '11 Lectures'],
-          ['Est. Time', '~5 Hours'],
+          ['Stops', '11'],
+          ['Est. Time', '~5h'],
           ['Files', '36'],
         ],
       );
@@ -691,13 +712,13 @@ export function initKnowledgeUniverse({
       flyTo(defaultTarget, defaultCamPos.clone().sub(defaultTarget));
       updateMemoryDay(Number(fsrsSlider?.value || 0));
       setInspector(
-        'MODE · FSRS-4.5 HORIZON',
+        'FSRS-4.5 HORIZON',
         'Exam Retention Forecast',
-        'Drag the slider from Day 0 to Day 60. As time passes without review, topic stability decays and stars cool from bright blue-white toward amber and ember.',
+        'Scrub forward 60 days to watch stars cool from blue-white to amber as recall decays.',
         [
           ['Model', 'FSRS-4.5'],
-          ['Horizon', '0–60 Days'],
-          ['Plan', '8m / review'],
+          ['Window', '0–60d'],
+          ['Session', '8m'],
         ],
       );
     }
@@ -729,11 +750,11 @@ export function initKnowledgeUniverse({
       updateMemoryDay(Number(e.target.value));
     });
   }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => setMode(currentMode));
+  }
   canvas.addEventListener('dblclick', () => {
-    focusedCourseId = null;
-    uniforms.uFocusCourse.value = -1;
-    updateCoursePillState();
-    flyTo(defaultTarget, defaultCamPos.clone().sub(defaultTarget));
+    setMode(currentMode);
   });
 
   // --- Resize & Label Projection ---
@@ -774,7 +795,7 @@ export function initKnowledgeUniverse({
   function projectLabels() {
     if (!labelNodes.length) return;
     const placed = [];
-    const safeRight = viewWidth > 1080 ? viewWidth - 376 : viewWidth - 14;
+    const safeRight = viewWidth - 18;
     const safeLeft = 14;
     const safeTop = 18;
     const safeBottom =

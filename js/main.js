@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     inspectorMetrics: document.getElementById('obs-card-metrics'),
     inspectorBadge: document.getElementById('obs-mode-badge'),
     coursePillsContainer: document.getElementById('obs-course-pills'),
+    resetBtn: document.getElementById('obs-reset-btn'),
   });
 
   // 1b. Initialize Interactive Dotted MADAD Footer Canvas

@@ -63,7 +63,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="./styles/tokens.css">
-  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/main.css?v=4">
 
   <script type="importmap">
     {
@@ -143,7 +143,8 @@
       </nav>
       <div class="mobile-drawer-foot">
         <button type="button" class="btn-primary btn-full" data-open-guide>Get Started Offline</button>
-        <p class="mono-note">Windows 10 / 11 · <a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a> · Zero Cloud</p>
+        <p class="mono-note">Windows 10 / 11 · <a href="https://madad-edu.vercel.app/" target="_blank"
+            rel="noopener noreferrer">madad-edu.vercel.app</a> · Zero Cloud</p>
       </div>
     </div>
   </div>
@@ -373,57 +374,67 @@
             </div>
           </div>
 
-          <div class="observatory-viewport">
-            <canvas id="universe-canvas"
-              aria-label="Interactive 3D star map of 11 university courses across 3 semesters"></canvas>
-            <div class="universe-labels" id="universe-labels" aria-hidden="true"></div>
+          <div class="observatory-stage">
+            <div class="observatory-viewport">
+              <canvas id="universe-canvas"
+                aria-label="Interactive 3D star map of 11 university courses across 3 semesters"></canvas>
+              <div class="universe-labels" id="universe-labels" aria-hidden="true"></div>
 
-            <div class="fsrs-hud" id="fsrs-hud" hidden>
-              <div class="fsrs-hud-top">
-                <span class="mono-label">FSRS-4.5 RETENTION FORECAST</span>
-                <strong class="fsrs-readout" id="fsrs-readout">Day 0 · ~94% Retained</strong>
-              </div>
-              <label class="visually-hidden" for="fsrs-slider">Days forward from today</label>
-              <input id="fsrs-slider" type="range" min="0" max="60" value="0">
-              <div class="fsrs-scale">
-                <span>Today</span>
-                <span>Day 14</span>
-                <span>Day 30</span>
-                <span>Day 60</span>
+              <div class="fsrs-hud" id="fsrs-hud" hidden>
+                <div class="fsrs-hud-top">
+                  <span class="mono-label">FSRS-4.5 RETENTION FORECAST</span>
+                  <strong class="fsrs-readout" id="fsrs-readout">Day 0 · ~94% Retained</strong>
+                </div>
+                <label class="visually-hidden" for="fsrs-slider">Days forward from today</label>
+                <input id="fsrs-slider" type="range" min="0" max="60" value="0">
+                <div class="fsrs-scale">
+                  <span>Today</span>
+                  <span>Day 14</span>
+                  <span>Day 30</span>
+                  <span>Day 60</span>
+                </div>
               </div>
             </div>
 
             <aside class="obs-inspector" id="obs-inspector" aria-live="polite">
-              <div class="inspector-head">
-                <span class="mono-label" id="obs-mode-badge">MODE · SKY OVERVIEW</span>
-                <span class="inspector-tag">Static Showcase</span>
+              <div class="inspector-summary">
+                <div class="inspector-head">
+                  <span class="mono-label" id="obs-mode-badge">SKY OVERVIEW</span>
+                  <button type="button" class="inspector-reset" id="obs-reset-btn" hidden>Reset view</button>
+                </div>
+                <h3 id="obs-card-title">11 Courses · 3 Semesters</h3>
+                <p id="obs-card-body">
+                  Semantic star clusters across your local library. Select a course below or drag to orbit.
+                </p>
+                <dl class="inspector-metrics" id="obs-card-metrics">
+                  <div>
+                    <dt>Passages</dt>
+                    <dd>38,959</dd>
+                  </div>
+                  <div>
+                    <dt>Topics</dt>
+                    <dd>101</dd>
+                  </div>
+                  <div>
+                    <dt>Files</dt>
+                    <dd>496</dd>
+                  </div>
+                </dl>
               </div>
-              <h3 id="obs-card-title">11 Courses · 3 Semesters</h3>
-              <p id="obs-card-body">
-                Star proximity reflects semantic closeness across passages. Select a course or switch modes to inspect
-                constellations, lecture order, or memory cooling.
-              </p>
-              <dl class="inspector-metrics" id="obs-card-metrics">
-                <div>
-                  <dt>Passages</dt>
-                  <dd>38,959</dd>
+
+              <div class="inspector-courses">
+                <div class="inspector-courses-head">
+                  <span class="mono-label">COURSES</span>
+                  <span class="inspector-courses-count">11</span>
                 </div>
-                <div>
-                  <dt>Topics</dt>
-                  <dd>101</dd>
-                </div>
-                <div>
-                  <dt>Files</dt>
-                  <dd>496</dd>
-                </div>
-              </dl>
-              <div class="obs-course-pills" id="obs-course-pills" aria-label="Focus a course system"></div>
+                <div class="obs-course-list" id="obs-course-pills" role="list" aria-label="Focus a course system"></div>
+              </div>
             </aside>
           </div>
 
           <div class="observatory-footer">
             <span class="mono-note">Drag to orbit · Scroll to zoom · Double-click to reset</span>
-            <span class="mono-note">Demo library visualization · Runs offline locally</span>
+            <span class="mono-note">Local semantic index · Runs offline</span>
           </div>
         </div>
       </div>
@@ -760,7 +771,8 @@
               <p class="care-desc">
                 Active recall, deterministic quizzes, and 60-day memory forecasts built from your notes.
               </p>
-              <p class="care-footnote">Available at <a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a>.</p>
+              <p class="care-footnote">Available at <a href="https://madad-edu.vercel.app/" target="_blank"
+                  rel="noopener noreferrer">madad-edu.vercel.app</a>.</p>
             </div>
           </article>
         </div>
@@ -793,11 +805,13 @@
               </div>
               <div class="about-spec-item">
                 <dt>02 · Website</dt>
-                <dd><a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a></dd>
+                <dd><a href="https://madad-edu.vercel.app/" target="_blank"
+                    rel="noopener noreferrer">madad-edu.vercel.app</a></dd>
               </div>
               <div class="about-spec-item">
                 <dt>03 · Privacy</dt>
-                <dd><button type="button" class="about-privacy-btn" data-open-privacy>0 External Requests · Policy</button></dd>
+                <dd><button type="button" class="about-privacy-btn" data-open-privacy>0 External Requests ·
+                    Policy</button></dd>
               </div>
             </dl>
           </div>
@@ -891,7 +905,8 @@
             </svg>
           </a>
           <p class="footer-brand-meta">MADAD · PRIVATE STUDY OBSERVATORY</p>
-          <p class="footer-brand-sub"><a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">MADAD-EDU.VERCEL.APP</a> · ZERO CLOUD</p>
+          <p class="footer-brand-sub"><a href="https://madad-edu.vercel.app/" target="_blank"
+              rel="noopener noreferrer">MADAD-EDU.VERCEL.APP</a> · ZERO CLOUD</p>
         </div>
 
         <div class="footer-col">
@@ -995,13 +1010,12 @@
             </div>
 
             <div class="guide-box-foot">
-              <a
-                class="btn-primary btn-full guide-action-btn"
+              <a class="btn-primary btn-full guide-action-btn"
                 href="https://github.com/iamkaleemsajjad-hue/Madad-Website/releases/download/v1.0.0/Madad_Setup_v3.exe"
-                download="Madad_Setup_v3.exe"
-              >
+                download="Madad_Setup_v3.exe">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 2.5v7.25m0 0L4.75 6.5M8 9.75l3.25-3.25M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8 2.5v7.25m0 0L4.75 6.5M8 9.75l3.25-3.25M3 13h10" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span>Download Madad_Setup_v3.exe</span>
               </a>
@@ -1020,10 +1034,13 @@
               <div class="guide-code-card">
                 <div class="guide-code-bar">
                   <span>Terminal</span>
-                  <button type="button" class="guide-copy-btn" data-copy-target="guide-clone-code" aria-label="Copy setup commands">
+                  <button type="button" class="guide-copy-btn" data-copy-target="guide-clone-code"
+                    aria-label="Copy setup commands">
                     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4" />
-                      <path d="M10.5 5.5V3.75A1.25 1.25 0 0 0 9.25 2.5h-5.5A1.25 1.25 0 0 0 2.5 3.75v5.5A1.25 1.25 0 0 0 3.75 10.5H5.5" stroke="currentColor" stroke-width="1.4" />
+                      <path
+                        d="M10.5 5.5V3.75A1.25 1.25 0 0 0 9.25 2.5h-5.5A1.25 1.25 0 0 0 2.5 3.75v5.5A1.25 1.25 0 0 0 3.75 10.5H5.5"
+                        stroke="currentColor" stroke-width="1.4" />
                     </svg>
                     <span>Copy</span>
                   </button>
@@ -1037,15 +1054,12 @@ python -m brain.studio</code></pre>
             </div>
 
             <div class="guide-box-foot">
-              <a
-                class="btn-ghost btn-full guide-action-btn"
-                href="https://github.com/rehmanoncloud9/madad"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a class="btn-ghost btn-full guide-action-btn" href="https://github.com/rehmanoncloud9/madad"
+                target="_blank" rel="noopener noreferrer">
                 <span>View Repository on GitHub</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M5 11L11 5m0 0H6.25M11 5v4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M5 11L11 5m0 0H6.25M11 5v4.75" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
               <p class="guide-caption">Full Python &amp; C++14 source code</p>
@@ -1055,26 +1069,31 @@ python -m brain.studio</code></pre>
       </div>
 
       <div class="guide-modal-foot">
-        <span class="mono-note">MIT Licensed · Zero Telemetry · <a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a> · <button type="button" class="guide-inline-link" data-open-privacy>Privacy Policy</button></span>
+        <span class="mono-note">MIT Licensed · Zero Telemetry · <a href="https://madad-edu.vercel.app/" target="_blank"
+            rel="noopener noreferrer">madad-edu.vercel.app</a> · <button type="button" class="guide-inline-link"
+            data-open-privacy>Privacy Policy</button></span>
         <button type="button" class="btn-ghost guide-done-btn" data-close-guide>Close</button>
       </div>
     </div>
   </div>
 
   <!-- Light-Theme Editorial Privacy Policy Window -->
-  <div class="privacy-modal" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" hidden>
+  <div class="privacy-modal" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title"
+    hidden>
     <div class="privacy-modal-backdrop" data-close-privacy></div>
     <div class="privacy-sheet" role="document">
       <header class="privacy-topbar">
         <div class="privacy-topbar-brand">
           <svg class="privacy-mark" viewBox="0 0 512 512" width="18" height="18" fill="none" aria-hidden="true">
-            <path d="M256 28 C276 166 346 236 484 256 C346 276 276 346 256 484 C236 346 166 276 28 256 C166 236 236 166 256 28 Z"
+            <path
+              d="M256 28 C276 166 346 236 484 256 C346 276 276 346 256 484 C236 346 166 276 28 256 C166 236 236 166 256 28 Z"
               stroke="currentColor" stroke-width="26" stroke-linejoin="round" />
           </svg>
           <span class="mono-label">MADAD · PRIVACY POLICY</span>
           <span class="privacy-updated">Updated Dec 2026</span>
         </div>
-        <button type="button" class="modal-close privacy-close-icon" data-close-privacy aria-label="Close privacy policy">
+        <button type="button" class="modal-close privacy-close-icon" data-close-privacy
+          aria-label="Close privacy policy">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none">
             <path d="M4.5 4.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
           </svg>
@@ -1085,7 +1104,8 @@ python -m brain.studio</code></pre>
         <aside class="privacy-rail">
           <div class="privacy-grid-bg" aria-hidden="true"></div>
           <div class="privacy-rail-intro">
-            <h2 class="privacy-title" id="privacy-modal-title">ZERO DATA. <span class="title-outline">YOUR LAPTOP.</span></h2>
+            <h2 class="privacy-title" id="privacy-modal-title">ZERO DATA. <span class="title-outline">YOUR
+                LAPTOP.</span></h2>
             <p class="privacy-pledge">
               MADAD runs offline on your machine without accounts, cloud servers, or tracking.
             </p>
@@ -1142,7 +1162,9 @@ python -m brain.studio</code></pre>
               <div class="privacy-clause-body">
                 <h3>What Stays on Your Laptop</h3>
                 <p>
-                  Every lecture folder, PDF, slide deck, OCR scan, search index, and FSRS recall schedule you create in the MADAD desktop app remains strictly on your Windows device. Nothing is uploaded, synced to the cloud, or sent to external AI servers.
+                  Every lecture folder, PDF, slide deck, OCR scan, search index, and FSRS recall schedule you create in
+                  the MADAD desktop app remains strictly on your Windows device. Nothing is uploaded, synced to the
+                  cloud, or sent to external AI servers.
                 </p>
               </div>
             </div>
@@ -1155,7 +1177,9 @@ python -m brain.studio</code></pre>
               <div class="privacy-clause-body">
                 <h3>Zero Personal Data Collection</h3>
                 <p>
-                  We do not collect, store, rent, or sell any personal data or usage telemetry. MADAD has no user accounts, no crash trackers, no behavioral profiling, and no third-party advertising or analytics SDKs. Your questions, notes, and quiz history belong solely to you.
+                  We do not collect, store, rent, or sell any personal data or usage telemetry. MADAD has no user
+                  accounts, no crash trackers, no behavioral profiling, and no third-party advertising or analytics
+                  SDKs. Your questions, notes, and quiz history belong solely to you.
                 </p>
               </div>
             </div>
@@ -1168,7 +1192,11 @@ python -m brain.studio</code></pre>
               <div class="privacy-clause-body">
                 <h3>This Showcase Website</h3>
                 <p>
-                  The public site at <a href="https://madad-edu.vercel.app/" target="_blank" rel="noopener noreferrer">madad-edu.vercel.app</a> is a static informational showcase with no login and no tracking cookies. External requests occur only if you load Google Fonts typography, download <code>Madad_Setup_v3.exe</code> from GitHub Releases, visit the GitHub repository, or email our maintainers directly.
+                  The public site at <a href="https://madad-edu.vercel.app/" target="_blank"
+                    rel="noopener noreferrer">madad-edu.vercel.app</a> is a static informational showcase with no login
+                  and no tracking cookies. External requests occur only if you load Google Fonts typography, download
+                  <code>Madad_Setup_v3.exe</code> from GitHub Releases, visit the GitHub repository, or email our
+                  maintainers directly.
                 </p>
               </div>
             </div>
@@ -1181,7 +1209,9 @@ python -m brain.studio</code></pre>
               <div class="privacy-clause-body">
                 <h3>Your Control &amp; Removal</h3>
                 <p>
-                  Because no data ever leaves your computer, you have permanent control from day one. Deleting your local workspace directory or uninstalling MADAD removes all generated indexes and study records immediately—there is nothing on our servers to request or erase.
+                  Because no data ever leaves your computer, you have permanent control from day one. Deleting your
+                  local workspace directory or uninstalling MADAD removes all generated indexes and study records
+                  immediately—there is nothing on our servers to request or erase.
                 </p>
               </div>
             </div>
@@ -1194,7 +1224,8 @@ python -m brain.studio</code></pre>
               <div class="privacy-clause-body">
                 <h3>Contact &amp; Maintainers</h3>
                 <p>
-                  Questions about this privacy policy or the MADAD offline desktop app? Reach out directly to either maintainer below.
+                  Questions about this privacy policy or the MADAD offline desktop app? Reach out directly to either
+                  maintainer below.
                 </p>
                 <div class="privacy-contact-cards">
                   <a class="privacy-contact-card" href="mailto:iamkaleemsajjad@gmail.com">
