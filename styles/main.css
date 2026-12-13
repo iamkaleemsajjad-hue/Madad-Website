@@ -1390,43 +1390,66 @@ pre {
 
 .observatory-shell {
   position: relative;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   border-radius: 22px;
   background:
     linear-gradient(#06040d, #06040d) padding-box,
     linear-gradient(
-      142deg,
-      rgba(251, 207, 232, 0.36) 0%,
-      rgba(244, 114, 182, 0.26) 24%,
-      rgba(167, 139, 250, 0.16) 56%,
-      rgba(244, 214, 232, 0.08) 100%
+      138deg,
+      rgba(255, 208, 232, 0.56) 0%,
+      rgba(244, 114, 182, 0.36) 24%,
+      rgba(167, 139, 250, 0.24) 55%,
+      rgba(244, 114, 182, 0.14) 80%,
+      rgba(251, 207, 232, 0.3) 100%
     ) border-box;
   overflow: hidden;
   box-shadow:
-    0 36px 96px rgba(2, 1, 8, 0.92),
-    0 0 72px -26px rgba(255, 77, 148, 0.22),
-    0 -16px 56px -32px rgba(167, 139, 250, 0.16),
-    inset 0 1px 0 rgba(255, 224, 240, 0.12);
+    0 0 0 5px #05040c,
+    0 0 0 6px rgba(244, 114, 182, 0.2),
+    0 36px 96px rgba(2, 1, 8, 0.94),
+    0 0 84px -22px rgba(255, 77, 148, 0.28),
+    0 -18px 64px -30px rgba(167, 139, 250, 0.22),
+    inset 0 1px 0 rgba(255, 224, 240, 0.18);
   transition: opacity 760ms var(--ease-out), transform 760ms var(--ease-out), box-shadow 360ms ease;
 }
 
-.observatory-shell::before {
+.observatory-shell::before,
+.observatory-shell::after {
   content: '';
   position: absolute;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.observatory-shell::before {
   top: 0;
-  left: 10%;
-  right: 10%;
+  left: 7%;
+  right: 7%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 198, 224, 0.78) 26%,
+    rgba(255, 94, 163, 0.9) 50%,
+    rgba(167, 139, 250, 0.55) 76%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(255, 77, 148, 0.45);
+}
+
+.observatory-shell::after {
+  bottom: 0;
+  left: 14%;
+  right: 14%;
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 198, 224, 0.55) 28%,
-    rgba(244, 114, 182, 0.6) 50%,
-    rgba(167, 139, 250, 0.35) 74%,
+    rgba(167, 139, 250, 0.38) 30%,
+    rgba(244, 114, 182, 0.46) 50%,
+    rgba(167, 139, 250, 0.35) 70%,
     transparent 100%
   );
-  pointer-events: none;
-  z-index: 6;
 }
 
 .observatory-shell.reveal {
