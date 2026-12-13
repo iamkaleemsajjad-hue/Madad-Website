@@ -266,9 +266,113 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // 6b. Editorial Privacy Policy Window
+  const privacyModal = document.getElementById('privacy-modal');
+  const openPrivacyBtns = document.querySelectorAll('[data-open-privacy]');
+  const closePrivacyBtns = document.querySelectorAll('[data-close-privacy]');
+  const privacyProse = document.getElementById('privacy-prose');
+  const privacyJumpBtns = Array.from(document.querySelectorAll('[data-privacy-jump]'));
+  const privacyClauses = privacyJumpBtns
+    .map((btn) => document.getElementById(btn.dataset.privacyJump || ''))
+    .filter(Boolean);
+  let lastPrivacyTrigger = null;
+  let privacyCloseTimer = null;
+
+  function setActivePrivacyIndex(activeId) {
+    privacyJumpBtns.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.privacyJump === activeId);
+    });
+  }
+
+  function syncPrivacyScrollSpy() {
+    if (!privacyProse || !privacyClauses.length) return;
+    const scrollTop = privacyProse.scrollTop;
+    let activeId = privacyClauses[0].id;
+    for (const sec of privacyClauses) {
+      if (sec.offsetTop - privacyProse.offsetTop - 48 <= scrollTop) {
+        activeId = sec.id;
+      }
+    }
+    setActivePrivacyIndex(activeId);
+  }
+
+  function openPrivacyModal(trigger) {
+    if (!privacyModal) return;
+    clearTimeout(privacyCloseTimer);
+    if (guideModal && !guideModal.hidden) {
+      guideModal.hidden = true;
+    }
+    setDrawerOpen(false);
+    lastPrivacyTrigger = trigger || document.activeElement;
+    privacyModal.classList.remove('is-closing', 'is-open');
+    privacyModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    if (privacyProse) privacyProse.scrollTop = 0;
+    if (privacyClauses[0]) setActivePrivacyIndex(privacyClauses[0].id);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!privacyModal.hidden) {
+          privacyModal.classList.add('is-open');
+        }
+      });
+    });
+
+    const closeBtn = privacyModal.querySelector('.modal-close');
+    closeBtn?.focus();
+  }
+
+  function closePrivacyModal() {
+    if (!privacyModal || privacyModal.hidden || privacyModal.classList.contains('is-closing')) return;
+    privacyModal.classList.remove('is-open');
+    privacyModal.classList.add('is-closing');
+
+    const finishClose = () => {
+      clearTimeout(privacyCloseTimer);
+      privacyModal.hidden = true;
+      privacyModal.classList.remove('is-closing');
+      document.body.style.overflow = '';
+      if (lastPrivacyTrigger && typeof lastPrivacyTrigger.focus === 'function') {
+        lastPrivacyTrigger.focus();
+      }
+    };
+
+    privacyCloseTimer = setTimeout(finishClose, reducedMotion ? 20 : 260);
+  }
+
+  openPrivacyBtns.forEach((btn) => {
+    btn.addEventListener('click', () => openPrivacyModal(btn));
+  });
+
+  closePrivacyBtns.forEach((btn) => {
+    btn.addEventListener('click', closePrivacyModal);
+  });
+
+  privacyJumpBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.privacyJump || '');
+      if (!target) return;
+      setActivePrivacyIndex(target.id);
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  privacyProse?.addEventListener('scroll', syncPrivacyScrollSpy, { passive: true });
+
+  if (window.location.hash === '#privacy') {
+    if (document.documentElement.classList.contains('is-preloading') && !window.__madadRevealed) {
+      window.addEventListener('madad:reveal', () => openPrivacyModal(null), { once: true });
+    } else {
+      openPrivacyModal(null);
+    }
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (guideModal && !guideModal.hidden) {
+      if (privacyModal && !privacyModal.hidden) {
+        closePrivacyModal();
+      } else if (guideModal && !guideModal.hidden) {
         closeGuideModal();
       } else if (navToggle?.getAttribute('aria-expanded') === 'true') {
         setDrawerOpen(false);
