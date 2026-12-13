@@ -473,7 +473,7 @@ export function initKnowledgeUniverse({
       row.dataset.courseId = course.id;
       row.dataset.sem = String(course.semester);
       row.style.setProperty('--course-hue', course.hue);
-      row.innerHTML = `<span class="course-dot" aria-hidden="true"></span><span class="course-name">${course.name}</span><span class="course-sem">S${course.semester}</span>`;
+      row.innerHTML = `<span class="course-name">${course.name}</span>`;
       row.addEventListener('click', () => {
         if (focusedCourseId === course.id) {
           setMode(currentMode);
@@ -638,9 +638,9 @@ export function initKnowledgeUniverse({
       uniforms.uDim.value = 0;
       flyTo(defaultTarget, defaultCamPos.clone().sub(defaultTarget));
       setInspector(
-        'SKY OVERVIEW',
+        'MODE · SKY OVERVIEW',
         '11 Courses · 3 Semesters',
-        'Semantic star clusters across your local library. Select a course below or drag to orbit.',
+        'Inside each course nebula, star proximity reflects semantic closeness across passages—not random placement. Select a course below or drag the 3D sky to explore.',
         [
           ['Passages', '38,959'],
           ['Topics', '101'],

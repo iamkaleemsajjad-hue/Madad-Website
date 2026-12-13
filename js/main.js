@@ -1,5 +1,5 @@
-import { initKnowledgeUniverse } from './universe.js?v=7';
-import { initFooterDots } from './footer-dots.js?v=7';
+import { initKnowledgeUniverse } from './universe.js?v=8';
+import { initFooterDots } from './footer-dots.js?v=8';
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize 3D Knowledge Universe Observatory
