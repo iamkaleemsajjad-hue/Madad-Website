@@ -1390,26 +1390,28 @@ pre {
 
 .observatory-shell {
   position: relative;
-  border: 1.5px solid transparent;
-  border-radius: 22px;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 25px;
   background:
-    linear-gradient(#06040d, #06040d) padding-box,
     linear-gradient(
-      138deg,
-      rgba(255, 208, 232, 0.56) 0%,
-      rgba(244, 114, 182, 0.36) 24%,
-      rgba(167, 139, 250, 0.24) 55%,
-      rgba(244, 114, 182, 0.14) 80%,
-      rgba(251, 207, 232, 0.3) 100%
+      158deg,
+      rgba(255, 130, 184, 0.14) 0%,
+      rgba(19, 13, 40, 0.94) 36%,
+      rgba(8, 6, 20, 0.98) 100%
+    ) padding-box,
+    linear-gradient(
+      142deg,
+      rgba(255, 212, 234, 0.52) 0%,
+      rgba(244, 114, 182, 0.34) 28%,
+      rgba(167, 139, 250, 0.24) 60%,
+      rgba(251, 207, 232, 0.18) 100%
     ) border-box;
-  overflow: hidden;
   box-shadow:
-    0 0 0 5px #05040c,
-    0 0 0 6px rgba(244, 114, 182, 0.2),
     0 36px 96px rgba(2, 1, 8, 0.94),
-    0 0 84px -22px rgba(255, 77, 148, 0.28),
+    0 0 92px -22px rgba(255, 77, 148, 0.3),
     0 -18px 64px -30px rgba(167, 139, 250, 0.22),
-    inset 0 1px 0 rgba(255, 224, 240, 0.18);
+    inset 0 1px 0 rgba(255, 226, 242, 0.2);
   transition: opacity 760ms var(--ease-out), transform 760ms var(--ease-out), box-shadow 360ms ease;
 }
 
@@ -1423,31 +1425,31 @@ pre {
 
 .observatory-shell::before {
   top: 0;
-  left: 7%;
-  right: 7%;
+  left: 9%;
+  right: 9%;
   height: 1.5px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 198, 224, 0.78) 26%,
-    rgba(255, 94, 163, 0.9) 50%,
-    rgba(167, 139, 250, 0.55) 76%,
+    rgba(255, 206, 230, 0.85) 26%,
+    rgba(255, 94, 163, 0.95) 50%,
+    rgba(167, 139, 250, 0.6) 76%,
     transparent 100%
   );
-  box-shadow: 0 0 14px rgba(255, 77, 148, 0.45);
+  box-shadow: 0 0 14px rgba(255, 77, 148, 0.5);
 }
 
 .observatory-shell::after {
   bottom: 0;
-  left: 14%;
-  right: 14%;
+  left: 16%;
+  right: 16%;
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(167, 139, 250, 0.38) 30%,
-    rgba(244, 114, 182, 0.46) 50%,
-    rgba(167, 139, 250, 0.35) 70%,
+    rgba(167, 139, 250, 0.42) 30%,
+    rgba(244, 114, 182, 0.5) 50%,
+    rgba(167, 139, 250, 0.36) 70%,
     transparent 100%
   );
 }
@@ -1487,7 +1489,10 @@ pre {
   padding: 0 1.25rem;
   min-height: 46px;
   background: #080614;
+  border-top: 1px solid rgba(255, 210, 232, 0.12);
+  border-inline: 1px solid rgba(244, 190, 222, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 17px 17px 0 0;
 }
 
 .obs-modes {
@@ -1570,6 +1575,7 @@ pre {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 326px;
   min-height: 515px;
+  border-inline: 1px solid rgba(244, 190, 222, 0.1);
 }
 
 .observatory-viewport {
@@ -1913,6 +1919,9 @@ pre {
   gap: 0.75rem;
   padding: 0.58rem 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-inline: 1px solid rgba(244, 190, 222, 0.1);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.12);
+  border-radius: 0 0 17px 17px;
   background: #080614;
 }
 
